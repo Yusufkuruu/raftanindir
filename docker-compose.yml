@@ -1,0 +1,42 @@
+# docker compose up --build
+# Uygulama: http://localhost:8080   Gelen e-postalar: http://localhost:8025
+services:
+  vt:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: raftanindir
+      POSTGRES_USER: raftanindir
+      POSTGRES_PASSWORD: raftanindir # yalnızca yerel demo için
+    volumes:
+      - vt:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raftanindir"]
+      interval: 3s
+      retries: 20
+
+  posta:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:8025:8025"
+
+  uygulama:
+    build: .
+    depends_on:
+      vt:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://vt:5432/raftanindir
+      DEMO_VERISI: "true"
+      EPOSTA_MODU: smtp
+      SMTP_HOST: posta
+      SMTP_PORT: "1025"
+      TEKLIF_SURESI: ${TEKLIF_SURESI:-72h}
+      REZERVE_SURESI: ${REZERVE_SURESI:-7d}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - yuklemeler:/veri/yuklemeler
+
+volumes:
+  vt:
+  yuklemeler:

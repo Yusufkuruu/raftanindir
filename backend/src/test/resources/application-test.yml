@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/raftanindir_test}
+raftan:
+  demo-verisi: true
+  eposta-modu: konsol
+  fotograf-dizini: target/test-yuklemeler

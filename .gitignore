@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+yuklemeler/
+backend/src/main/resources/static/
+.env
+.idea/
+.vscode/
+*.iml
+.DS_Store
